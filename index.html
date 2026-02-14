@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Math Master MD. Prasojo v1</title>
+<title>Math Master MD. Prasojo v1.1</title>
 
 <style>
 :root { 
@@ -15,55 +15,37 @@
 }
 body{ margin:0; font-family:-apple-system, system-ui, sans-serif; background:var(--bg); color: #1e293b; transition: 0.3s; }
 
-/* Header Sesuai Gambar */
 .header-custom {
-    background: var(--header-grad);
-    color: white;
-    padding: 12px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    background: var(--header-grad); color: white; padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 .header-info h1 { margin: 0; font-size: 1.1rem; font-weight: 800; }
 .header-info p { margin: 2px 0 0 0; font-size: 0.7rem; opacity: 0.9; }
-.btn-home-top {
-    background: rgba(255,255,255,0.2);
-    border: 1px solid rgba(255,255,255,0.4);
-    color: white;
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.8rem;
-    cursor: pointer;
-}
+.btn-home-top { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 6px 14px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
 
 .app{ max-width: 480px; margin: auto; min-height: 100vh; display: flex; flex-direction: column; }
-.content { flex: 1; padding-bottom: 90px; }
+.content { flex: 1; padding-bottom: 95px; }
 .card{ background:white; margin:12px; padding:16px; border-radius:16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
 
-/* Form & Buttons */
 label { font-size: 0.7rem; font-weight: 700; color: #64748b; margin-top: 10px; display: block; text-transform: uppercase; }
 input.field { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; margin-top: 5px; box-sizing: border-box; font-size: 1rem; }
 .btn-main { background: #0284c7; color:white; border:none; padding: 14px; border-radius: 12px; font-weight: 700; width: 100%; cursor: pointer; margin-top: 15px; }
 .btn-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-.btn-opt { padding: 8px 4px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; cursor: pointer; font-size: 0.75rem; font-weight: 600; }
+.btn-opt { padding: 8px 4px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; cursor: pointer; font-size: 0.7rem; font-weight: 600; }
 .btn-opt.active { background: #0284c7; color: white; border-color: #0284c7; }
 
-/* Footer */
-.footer{ position:fixed; bottom:0; left:0; right:0; background:white; display:flex; border-top: 1px solid #e2e8f0; height: 75px; align-items: center; max-width: 480px; margin: auto; }
-.footer button{ flex:1; border:none; background:none; padding:8px 0; font-size:.65rem; color: #64748b; font-weight: 600; }
+.footer{ position:fixed; bottom:0; left:0; right:0; background:white; display:flex; border-top: 1px solid #e2e8f0; height: 80px; align-items: center; max-width: 480px; margin: auto; }
+.footer button{ flex:1; border:none; background:none; padding:8px 0; font-size:.6rem; color: #64748b; font-weight: 600; }
 .footer .active{ color: #0284c7; }
-.icon { font-size: 1.3rem; display: block; margin-bottom: 2px; }
+.icon { font-size: 1.2rem; display: block; margin-bottom: 2px; }
 
-/* Tables */
 .scroll-x { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: white; }
 table{ width:100%; border-collapse:collapse; font-size:.65rem; white-space: nowrap; }
 th,td{ border:1px solid #e2e8f0; padding:8px 4px; text-align:center; }
 th{ background:#f8fafc; color: #475569; }
 .status-ok { color: var(--success); font-weight: 900; font-size: 1.1rem; }
 
-/* Latihan UI */
 .soal{ font-size:2.8rem; font-weight:800; margin:30px 0; text-align: center; }
 .timer{ color: var(--danger); font-weight:800; }
 .opsi-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -71,6 +53,8 @@ th{ background:#f8fafc; color: #475569; }
 
 .theme-kurang { background-color: #fff7ed; }
 .theme-kurang .btn-main, .theme-kurang .btn-opt.active { background: #ea580c; }
+.theme-campur { background-color: #f0fdf4; }
+.theme-campur .btn-main, .theme-campur .btn-opt.active { background: #16a34a; }
 </style>
 </head>
 
@@ -79,7 +63,7 @@ th{ background:#f8fafc; color: #475569; }
     <div class="header-custom">
         <div class="header-info">
             <h1>Belajar Penjumlahan & Pengurangan</h1>
-            <p>oleh MD. Prasojo — SMPN 05 Lumajang (v1)</p>
+            <p>oleh MD. Prasojo — SMPN 05 Lumajang (v1.1)</p>
         </div>
         <button class="btn-home-top" onclick="menu('home')">Home</button>
     </div>
@@ -94,10 +78,10 @@ th{ background:#f8fafc; color: #475569; }
             <label>Nomor Absen</label>
             <input id="absen" type="number" class="field" placeholder="Contoh: 21">
             <button onclick="saveID()" class="btn-main">💾 Simpan Identitas</button>
+            <p style="font-size: 0.6rem; color: #dc2626; margin-top: 8px; font-weight: 600;">*Perubahan identitas akan mereset Progress & Riwayat.</p>
             
             <hr style="margin:20px 0; border:0; border-top:1px solid #eee">
-            
-            <h3 style="margin:0">Kontak Guru (Opsional)</h3>
+            <h3 style="margin:0">Kontak Guru</h3>
             <label>WhatsApp Guru (08...)</label>
             <input id="wa" type="text" class="field" placeholder="Contoh: 081554081556">
             <button onclick="saveWA()" class="btn-main" style="background:#64748b">💾 Simpan Nomor Guru</button>
@@ -145,7 +129,7 @@ th{ background:#f8fafc; color: #475569; }
             <div id="teksSoal" class="soal">...</div>
             <div id="opsi" class="opsi-grid"></div>
             <div id="isian" style="display:none">
-                <input id="jawaban" type="number" class="field" style="font-size:1.5rem; text-align:center" placeholder="Jawaban?">
+                <input id="jawaban" type="number" class="field" style="font-size:1.5rem; text-align:center" placeholder="?">
                 <button onclick="cekIsian()" class="btn-main">Kirim</button>
             </div>
         </div>
@@ -157,25 +141,32 @@ th{ background:#f8fafc; color: #475569; }
             <button onclick="menu('home')" class="btn-main" style="background:#64748b">Kembali ke Home</button>
         </div>
 
-        <div id="drill" class="card" style="display:none">
+        <div id="progress" class="card" style="display:none">
             <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom:12px">
-                <h3 style="margin:0">Progress Drill</h3>
-                <button onclick="sendDrillWA()" style="background:#25d366; color:white; border:none; padding:8px 12px; border-radius:8px; font-weight:700; font-size:0.65rem">📲 Kirim Drill Sukses</button>
+                <h3 style="margin:0">Progress Capaian</h3>
+                <button onclick="sendDrillWA()" style="background:#25d366; color:white; border:none; padding:8px 12px; border-radius:8px; font-weight:700; font-size:0.65rem">📲 Kirim Progress</button>
             </div>
-            <div class="btn-group" style="margin-bottom:10px">
-                <button class="btn-opt active" id="btn-dt" onclick="renderDrill('tambah')">Penjumlahan</button>
-                <button class="btn-opt" id="btn-dk" onclick="renderDrill('kurang')">Pengurangan</button>
+            
+            <label>Pilih Tipe & Range:</label>
+            <div class="btn-group" style="margin-bottom:8px">
+                <button class="btn-opt active" id="p-tambah" onclick="setProg('type','tambah')">Tambah</button>
+                <button class="btn-opt" id="p-kurang" onclick="setProg('type','kurang')">Kurang</button>
             </div>
-            <p id="drill-header" style="font-weight: 800; font-size: 0.8rem; color: #0284c7; margin-bottom: 6px;">TIPE: PENJUMLAHAN 1-10</p>
+            <div class="btn-group" style="margin-bottom:15px">
+                <button class="btn-opt active" id="p-r10" onclick="setProg('range', 10)">1-10</button>
+                <button class="btn-opt" id="p-r20" onclick="setProg('range', 20)">1-20</button>
+                <button class="btn-opt" id="p-r50" onclick="setProg('range', 50)">1-50</button>
+            </div>
+
             <div class="scroll-x">
-                <table id="tableDrill"></table>
+                <table id="tableProgress"></table>
             </div>
         </div>
 
         <div id="riwayat" class="card" style="display:none">
             <div style="display:flex; justify-content: space-between; align-items:center; margin-bottom:10px">
                 <h3 style="margin:0">Riwayat</h3>
-                <button onclick="sendRecapWA()" style="background:#25d366; color:white; border:none; padding:8px 12px; border-radius:8px; font-weight:700; font-size:0.65rem">📲 Kirim Rekap WA</button>
+                <button onclick="sendRecapWA()" style="background:#25d366; color:white; border:none; padding:8px 12px; border-radius:8px; font-weight:700; font-size:0.65rem">📲 Kirim Rekap</button>
             </div>
             <div class="scroll-x">
                 <table>
@@ -191,63 +182,56 @@ th{ background:#f8fafc; color: #475569; }
         <button onclick="menu('home')" id="m-home" class="active"><span class="icon">🏠</span>Home</button>
         <button onclick="bukaSetting('tambah')" id="m-tambah"><span class="icon">➕</span>Tambah</button>
         <button onclick="bukaSetting('kurang')" id="m-kurang"><span class="icon">➖</span>Kurang</button>
-        <button onclick="menu('drill')" id="m-drill"><span class="icon">🏆</span>Drill</button>
+        <button onclick="bukaSetting('campur')" id="m-campur"><span class="icon">🔄</span>Latihan</button>
+        <button onclick="menu('progress')" id="m-progress"><span class="icon">🏆</span>Progress</button>
         <button onclick="menu('riwayat')" id="m-riwayat"><span class="icon">📜</span>Riwayat</button>
     </div>
 </div>
 
 <script>
 let cfg = { jenis:'tambah', range:10, jumlah:10, waktu:10, bil:'positif', mode:'pg' };
+let progCfg = { type: 'tambah', range: 10 };
 let soal = [], idx = 0, benar = 0, tmr;
 const bilMap = { positif: 'P', negatif: 'N', campuran: 'C' };
 const modeMap = { pg: 'PG', isian: 'I' };
 
-// --- Logic Enter Isian ---
 document.getElementById('jawaban').addEventListener('keypress', (e) => { if(e.key === 'Enter') cekIsian(); });
 
-// --- Proteksi Identitas ---
 function saveID(){
     const newID = { n: nama.value, k: kelas.value, a: absen.value };
     if(!newID.n || !newID.k || !newID.a) return alert('Lengkapi Nama, Kelas, dan Absen!');
-
     const existing = localStorage.getItem('math_id');
     if(existing && existing !== JSON.stringify(newID)) {
-        if(!confirm("PERINGATAN!\n\nPerubahan identitas akan MENGHAPUS seluruh Riwayat & Drill untuk mencegah kecurangan.\n\nLanjutkan?")) return;
-        localStorage.removeItem('math_hist');
-        localStorage.removeItem('math_drill');
+        if(!confirm("PERINGATAN!\n\nIdentitas baru akan menghapus Progress & Riwayat lama. Lanjutkan?")) return;
+        localStorage.removeItem('math_hist'); localStorage.removeItem('math_drill');
     }
-    localStorage.setItem('math_id', JSON.stringify(newID));
-    alert('Identitas disimpan!');
+    localStorage.setItem('math_id', JSON.stringify(newID)); alert('Identitas disimpan!');
 }
 
 function saveWA(){
     let raw = document.getElementById('wa').value.replace(/\D/g, '');
     if(!raw) return alert('Input nomor WA Guru!');
-    if(raw.startsWith('0')) raw = '62' + raw.substring(1);
-    else if(raw.startsWith('8')) raw = '62' + raw;
-    const formatted = '+' + raw;
-    localStorage.setItem('math_wa', formatted);
-    document.getElementById('wa').value = formatted;
-    alert('Nomor Guru disimpan: ' + formatted);
+    if(raw.startsWith('0')) raw = '62' + raw.substring(1); else if(raw.startsWith('8')) raw = '62' + raw;
+    localStorage.setItem('math_wa', '+' + raw); document.getElementById('wa').value = '+' + raw;
+    alert('Nomor Guru disimpan!');
 }
 
-// --- Navigation ---
 function menu(id){
-    ['home','setting','latihan','hasil','drill','riwayat'].forEach(v => {
+    ['home','setting','latihan','hasil','progress','riwayat'].forEach(v => {
         document.getElementById(v).style.display = 'none';
         document.getElementById('m-'+v)?.classList.remove('active');
     });
     document.getElementById(id).style.display = 'block';
     document.getElementById('m-'+id)?.classList.add('active');
-    document.body.className = (cfg.jenis === 'kurang' && id === 'setting') ? 'theme-kurang' : '';
-    if(id === 'drill') renderDrill('tambah');
+    document.body.className = '';
+    if(id === 'progress') renderProgress();
     if(id === 'riwayat') renderRiwayat();
 }
 
 function bukaSetting(j){
     cfg.jenis = j;
-    document.body.className = j === 'kurang' ? 'theme-kurang' : '';
-    document.getElementById('set-title').innerText = "Latihan " + (j==='tambah'?'Penjumlahan':'Pengurangan');
+    document.body.className = 'theme-' + j;
+    document.getElementById('set-title').innerText = "Pengaturan " + (j==='tambah'?'Penjumlahan':j==='kurang'?'Pengurangan':'Latihan Campur');
     menu('setting');
 }
 
@@ -257,7 +241,11 @@ function setCfg(k, v, el){
     el.classList.add('active');
 }
 
-// --- Latihan Logic ---
+function setProg(k, v){
+    progCfg[k] = v;
+    renderProgress();
+}
+
 function start(){
     if(!localStorage.getItem('math_id')) return alert('Simpan identitas di Home dulu!');
     soal = []; idx = 0; benar = 0;
@@ -266,7 +254,11 @@ function start(){
         let b = Math.floor(Math.random()*cfg.range)+1;
         if(cfg.bil==='negatif') { a=-a; b=-b; }
         if(cfg.bil==='campuran') { a=Math.random()<.5?a:-a; b=Math.random()<.5?b:-b; }
-        soal.push({a, b, ans: cfg.jenis==='tambah'? a+b : a-b});
+        
+        let op = cfg.jenis;
+        if(op === 'campur') op = Math.random() < 0.5 ? 'tambah' : 'kurang';
+        
+        soal.push({a, b, op, ans: op === 'tambah' ? a+b : a-b});
     }
     menu('latihan');
     showSoal();
@@ -276,7 +268,7 @@ function showSoal(){
     clearInterval(tmr);
     let s = soal[idx];
     no.innerText = idx+1; total.innerText = soal.length;
-    teksSoal.innerText = `${s.a < 0 ? `(${s.a})` : s.a} ${cfg.jenis==='tambah'?'+':'−'} ${s.b < 0 ? `(${s.b})` : s.b} = ?`;
+    teksSoal.innerText = `${s.a < 0 ? `(${s.a})` : s.a} ${s.op === 'tambah'?'+':'−'} ${s.b < 0 ? `(${s.b})` : s.b} = ?`;
     opsi.innerHTML = ''; isian.style.display = 'none'; jawaban.value = '';
 
     if(cfg.mode === 'pg'){
@@ -287,18 +279,13 @@ function showSoal(){
             b.onclick = () => submit(o); opsi.appendChild(b);
         });
     } else {
-        opsi.style.display = 'none'; isian.style.display = 'block';
-        setTimeout(()=>jawaban.focus(), 100);
+        opsi.style.display = 'none'; isian.style.display = 'block'; setTimeout(()=>jawaban.focus(), 100);
     }
     let t = cfg.waktu; timer.innerText = t;
     tmr = setInterval(() => { t--; timer.innerText = t; if(t <= 0){ clearInterval(tmr); submit(null); } }, 1000);
 }
 
-function submit(v){
-    if(v === soal[idx].ans) benar++;
-    idx++;
-    if(idx < soal.length) showSoal(); else finish();
-}
+function submit(v){ if(v === soal[idx].ans) benar++; idx++; if(idx < soal.length) showSoal(); else finish(); }
 function cekIsian(){ if(jawaban.value !== '') submit(parseInt(jawaban.value)); }
 
 function finish(){
@@ -310,38 +297,42 @@ function finish(){
     let hist = JSON.parse(localStorage.getItem('math_hist') || '[]');
     hist.unshift({
         tgl: new Date().toLocaleString('id-ID', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}),
-        tp: cfg.jenis === 'tambah' ? 'Tambah' : 'Kurang',
+        tp: cfg.jenis === 'tambah' ? 'Tambah' : cfg.jenis === 'kurang' ? 'Kurang' : 'Campur',
         jml: cfg.jumlah, wkt: cfg.waktu + 's', bil: bilMap[cfg.bil], md: modeMap[cfg.mode], sk: skor, bs: `${benar}/${soal.length}`
     });
     localStorage.setItem('math_hist', JSON.stringify(hist.slice(0, 30)));
 
-    if(skor >= 90){
+    if(skor >= 90 && cfg.jenis !== 'campur'){
         let drill = JSON.parse(localStorage.getItem('math_drill') || '{}');
-        drill[`${cfg.jenis}_10_${cfg.jumlah}_${cfg.waktu}_${cfg.bil}_${cfg.mode}`] = true;
+        drill[`${cfg.jenis}_${cfg.range}_${cfg.jumlah}_${cfg.waktu}_${cfg.bil}_${cfg.mode}`] = true;
         localStorage.setItem('math_drill', JSON.stringify(drill));
     }
     menu('hasil');
 }
 
-// --- Render Table Drill Sesuai Gambar ---
-function renderDrill(type){
+function renderProgress(){
     const drill = JSON.parse(localStorage.getItem('math_drill') || '{}');
-    document.getElementById('btn-dt').classList.toggle('active', type==='tambah');
-    document.getElementById('btn-dk').classList.toggle('active', type==='kurang');
-    document.getElementById('drill-header').innerText = `TIPE: ${type.toUpperCase()} 1-10`;
+    document.getElementById('p-tambah').className = progCfg.type === 'tambah' ? 'btn-opt active' : 'btn-opt';
+    document.getElementById('p-kurang').className = progCfg.type === 'kurang' ? 'btn-opt active' : 'btn-opt';
+    [10, 20, 50].forEach(r => document.getElementById('p-r'+r).className = progCfg.range === r ? 'btn-opt active' : 'btn-opt');
 
-    let html = `<tr><th>soal</th><th>waktu</th><th>bil</th><th>mode</th><th>status</th></tr>`;
-    const datasets = [{j:15, w:15}, {j:15, w:10}, {j:15, w:5}, {j:10, w:15}, {j:10, w:10}, {j:10, w:5}];
+    let html = `<tr><th>Soal</th><th>Waktu</th><th>Bil</th><th>Mode</th><th>Status</th></tr>`;
+    // Urutan: 10 Soal, 15 Soal, 20 Soal
+    const datasets = [
+        {j:10, w:15}, {j:10, w:10}, {j:10, w:5},
+        {j:15, w:15}, {j:15, w:10}, {j:15, w:5},
+        {j:20, w:15}, {j:20, w:10}, {j:20, w:5}
+    ];
     
     datasets.forEach(ds => {
         ['pg', 'isian'].forEach(m => {
             ['positif', 'negatif', 'campuran'].forEach((b, i) => {
-                let status = drill[`${type}_10_${ds.j}_${ds.w}_${b}_${m}`] ? '<span class="status-ok">✔</span>' : '';
-                html += `<tr>${i===0?`<td rowspan="3">${ds.j}</td><td rowspan="3">${ds.w}s</td>`:''}<td>${bilMap[b]}</td><td>${m.toUpperCase()}</td><td>${status}</td></tr>`;
+                let status = drill[`${progCfg.type}_${progCfg.range}_${ds.j}_${ds.w}_${b}_${m}`] ? '<span class="status-ok">✔</span>' : '';
+                html += `<tr>${i===0?`<td rowspan="3" style="font-weight:bold">${ds.j}</td><td rowspan="3">${ds.w}s</td>`:''}<td>${bilMap[b]}</td><td>${m.toUpperCase()}</td><td>${status}</td></tr>`;
             });
         });
     });
-    document.getElementById('tableDrill').innerHTML = html;
+    document.getElementById('tableProgress').innerHTML = html;
 }
 
 function renderRiwayat(){
@@ -353,37 +344,28 @@ function renderRiwayat(){
 
 function clearHistory(){ if(confirm('Hapus semua riwayat?')){ localStorage.removeItem('math_hist'); renderRiwayat(); } }
 
-// --- WA Recap ---
 function sendDrillWA(){
     const id = JSON.parse(localStorage.getItem('math_id') || '{}');
-    const waNum = localStorage.getItem('math_wa');
-    if(!waNum) return alert('Simpan nomor WA Guru dulu!');
+    const waNum = localStorage.getItem('math_wa'); if(!waNum) return alert('Simpan nomor WA Guru dulu!');
     const drill = JSON.parse(localStorage.getItem('math_drill') || '{}');
-    let teks = `*REKAP DRILL SUKSES (MD. Prasojo)*\nNama: ${id.n}\nAbsen: ${id.a}\n\n`;
+    let teks = `*PROGRESS CAPAIAN (MD. Prasojo)*\nNama: ${id.n}\nAbsen: ${id.a}\n\n`;
     let count = 0;
     Object.keys(drill).forEach(k => {
-        if(drill[k]){
-            let p = k.split('_');
-            teks += `✅ ${p[0]} | ${p[2]} soal | ${p[3]}s | ${bilMap[p[4]]} | ${p[5].toUpperCase()}\n`;
-            count++;
-        }
+        let p = k.split('_'); teks += `✅ ${p[0]} ${p[1]} | ${p[2]} soal | ${p[3]}s | ${bilMap[p[4]]} | ${p[5].toUpperCase()}\n`; count++;
     });
-    if(!count) return alert('Belum ada drill sukses (centang hijau)!');
+    if(!count) return alert('Belum ada progress sukses!');
     window.open(`https://wa.me/${waNum.replace(/\+/g,'')}?text=${encodeURIComponent(teks)}`);
 }
 
 function sendRecapWA(){
     const id = JSON.parse(localStorage.getItem('math_id') || '{}');
-    const waNum = localStorage.getItem('math_wa');
-    if(!waNum) return alert('Simpan nomor WA Guru dulu!');
+    const waNum = localStorage.getItem('math_wa'); if(!waNum) return alert('Simpan nomor WA Guru dulu!');
     const hist = JSON.parse(localStorage.getItem('math_hist') || '[]');
-    if(!hist.length) return alert('Riwayat kosong!');
     let teks = `*REKAP RIWAYAT LATIHAN*\nNama: ${id.n}\nKelas: ${id.k}\nAbsen: ${id.a}\n\n`;
     hist.slice(0,10).forEach(r => teks += `${r.tgl} | ${r.tp} | Skor: ${r.sk} (${r.bs})\n`);
     window.open(`https://wa.me/${waNum.replace(/\+/g,'')}?text=${encodeURIComponent(teks)}`);
 }
 
-// Load Init
 const sid = JSON.parse(localStorage.getItem('math_id') || '{}');
 if(sid.n){ nama.value=sid.n; kelas.value=sid.k; absen.value=sid.a; }
 wa.value = localStorage.getItem('math_wa') || '';
